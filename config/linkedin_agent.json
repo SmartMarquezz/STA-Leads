@@ -1,0 +1,9 @@
+{
+  "jim_profile_url": "https://www.linkedin.com/in/jim-kwiatkowski/",
+  "feed_url": "https://www.linkedin.com/feed/",
+  "sponsors_csv": "data/linkedin_sponsors.csv",
+  "daily_connection_limit": 25,
+  "feed_scroll_count": 8,
+  "competitor_lookup": "composite",
+  "use_google_sponsors": true
+}

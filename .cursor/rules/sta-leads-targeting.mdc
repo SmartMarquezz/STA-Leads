@@ -1,0 +1,50 @@
+---
+description: STA Leads daily targeting — ETF issuers first, sponsors exclusion, Lead Status feedback
+globs:
+  - src/**/*.py
+  - scripts/**/*.py
+  - docs/**/*.md
+alwaysApply: true
+---
+
+# STA Leads targeting rules
+
+Read `docs/lead-targeting.md` before changing scoring, sources, or pipeline logic.
+
+## Priority
+
+1. **ETF issuers and ETF ecosystem** — thematic/index ETF sponsors, ETF data/analytics, authorized participants
+2. Equity and options firms — still in scope but secondary
+
+## Hard exclusions
+
+Never append firms from:
+- STA Clients sheet (column A)
+- **STA's Sponsors → 2026 sponsors** tab (`STA_SPONSORS_SPREADSHEET_ID`)
+- Existing Daily Leads rows
+
+## Lead Status column (K)
+
+- **Yes** → boost similar profiles in scoring and Serper/RSS search bias
+- **No** → deprioritize similar profiles (large retail brokers, clearing, major exchanges)
+- Roundhill Investments is the reference **qualified** ETF issuer profile
+
+## Deprioritize (not hard exclude)
+
+- Major exchanges, exchange groups, large retail brokers, clearing/custody — unless clearly ETF-issuer focused
+
+## Daily quota
+
+- 10 net-new leads; aim for **≥6 ETF-focused** when candidates exist (`MIN_ETF_LEADS`)
+
+## Serper
+
+- ETF-weighted query pool only; max 2 queries/day unless user explicitly requests a live search
+
+## Email
+
+After successful daily append, email configured recipients with spreadsheet link. Requires SMTP in `.env`.
+
+## Schedule
+
+Daily run at **9:00 AM America/New_York** via launchd (`scripts/install_launchd.sh`).
